@@ -1,7 +1,3 @@
-from sprava_uzivatelu import Sprava_uzivatelu
-sprava = Sprava_uzivatelu()
-
-
 def prihlaseni(helpdesk, sprava):
     while True:
         print("\n--- PŘIHLÁŠENÍ ---")
@@ -37,56 +33,72 @@ def prihlaseni(helpdesk, sprava):
             print(f"Chyba: {e}")
 
 
-
-
-def spust_menu(helpdesk):
-    
+def spust_menu(helpdesk, sprava, prihlaseny):
     while True:
-        print("\n--- HELP DESK ---")
+        print(f"\n--- HELP DESK (Přihlášen: {prihlaseny.jmeno} {prihlaseny.prijmeni}) ---")
         print("1. Nový úkol")
         print("2. Seznam úkolů")
         print("3. Vyhledat úkol")
         print("4. Smazat úkol")
-        print("5. Konec")
+        print("5. Změnit status úkolu")
+        print("6. Přidat popis k úkolu")
+        print("7. Změna hesla")
+        print("8. Odhlásit se")
 
         volba = input("Vyber možnost: ")
 
-        if volba == "1":
-            
-            title = input("Zadej název úkolu: ")
-            popis = input("Zadej popis: ")
-            coment = input("Zadej komentář (nepovinný): ")
-            uzivatel="x"
-            helpdesk.novy_task(title, popis,uzivatel,coment)
+        try:
+            if volba == "1":
+                title = input("Zadej název úkolu: ")
+                popis = input("Zadej popis: ")
+                coment = input("Zadej komentář (nepovinný): ")
+                helpdesk.novy_task(title, popis, prihlaseny.jmeno, coment)
 
-        elif volba == "2":
-            helpdesk.seznam()
+            elif volba == "2":
+                helpdesk.seznam()
 
-        elif volba == "3":
-            try:
+            elif volba == "3":
                 id = int(input("Zadej ID úkolu: "))
                 task = helpdesk.najdi_dle_id(id)
-
                 if task is None:
                     print("Task nebyl nalezen.")
                 else:
                     print(task.info())
 
-            except ValueError:
-                print("ID musí být číslo.")
-
-        elif volba == "4":
-            try:
+            elif volba == "4":
                 id = int(input("Zadej ID úkolu ke smazání: "))
                 helpdesk.delete_dle_id(id)
 
-            except ValueError:
-                print("ID musí být číslo.")
+            elif volba == "5":
+                id = int(input("Zadej ID úkolu: "))
+                status = input("Nový status (hotovo, probiha, ceka, opravuje se): ")
+                vysledek = helpdesk.zmena_statusu(id, status)
+                if vysledek:
+                    print(vysledek)
 
-        elif volba == "5":
-            print("Ukončuji HelpDesk.")
-            break
+            elif volba == "6":
+                id = int(input("Zadej ID úkolu: "))
+                task = helpdesk.najdi_dle_id(id)
+                if task is None:
+                    print("Task nebyl nalezen.")
+                else:
+                    print(task.vypis_popis())
+                    novy_popis = input("Zadej doplňující popis: ")
+                    print(helpdesk.pridat_popis(id, novy_popis))
 
-        else:
-            print("Neplatná volba.")
+            elif volba == "7":
+                stare_heslo = input("Zadej současné heslo: ")
+                nove_heslo1 = input("Zadej nové heslo: ")
+                nove_heslo2 = input("Zadej nové heslo znovu: ")
+                sprava.zmena_hesla(prihlaseny.jmeno, stare_heslo, nove_heslo1, nove_heslo2)
+                print("Heslo bylo úspěšně změněno.")
 
+            elif volba == "8":
+                print("Odhlašuji uživatele.")
+                break
+
+            else:
+                print("Neplatná volba.")
+
+        except ValueError as e:
+            print(f"Chyba: {e}")
