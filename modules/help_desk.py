@@ -23,7 +23,7 @@ class Help_desk():
             return None 
         id=self.next_id
         self.next_id+=1
-        
+        #technik a stav tu jeste nejsou zakomponovany    safasfafafafa a
         ukol=Task(id,title,popis,uzivatel,"zalozen","technik",coment)
         self.tasks.append(ukol)
         print("task zalozen")
@@ -49,8 +49,7 @@ class Help_desk():
         task = self.najdi_dle_id(id)
 
         if task is None:
-            print("Task s tímto ID neexistuje.")
-            return False
+                    raise ValueError("Úkol s tímto ID neexistuje.")
 
         self.tasks.remove(task)
         print("Task byl odstraněn.")
@@ -76,6 +75,8 @@ class Help_desk():
     def pridat_popis(self,id,new_popis):
         """Přidá nový text k dosavadnímu popisu."""
         task=self.najdi_dle_id(id)
+        if task is None:
+                    raise ValueError("Úkol s tímto ID neexistuje.")
         task.vypis_popis()
         task.pridat_popis(new_popis)
         
@@ -85,6 +86,8 @@ class Help_desk():
     def zmena_technika(self,id, new_technik1,new_technik2):
         """Změní technika po dvojím zadání jeho jména."""
         task=self.najdi_dle_id(id)
+        if task is None:
+                    raise ValueError("Úkol s tímto ID neexistuje.")
         if new_technik1=="":
             print("neplatne jmeno technika")
             return False
