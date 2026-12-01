@@ -1,6 +1,46 @@
+from sprava_uzivatelu import Sprava_uzivatelu
+sprava = Sprava_uzivatelu()
+
+
+def prihlaseni(helpdesk, sprava):
+    while True:
+        print("\n--- PŘIHLÁŠENÍ ---")
+        print("1. Přihlášení")
+        print("2. Registrace")
+        print("3. Konec")
+
+        volba1 = input("Zadej volbu: ")
+
+        try:
+            if volba1 == "1":
+                jmeno = input("Zadej jméno: ")
+                prijmeni = input("Zadej příjmení: ")
+                heslo = input("Zadej heslo: ")
+                prihlaseny = sprava.prihlaseni(jmeno, prijmeni, heslo)
+                spust_menu(helpdesk, sprava, prihlaseny)
+
+            elif volba1 == "2":
+                jmeno = input("Zadej jméno: ")
+                prijmeni = input("Zadej příjmení: ")
+                heslo = input("Zadej heslo: ")
+                heslo2 = input("Zadej heslo znovu: ")
+                sprava.zalozeni_uzivatele(jmeno, prijmeni, heslo, heslo2)
+
+            elif volba1 == "3":
+                print("Ukončuji program.")
+                return
+
+            else:
+                print("Neplatná volba.")
+
+        except ValueError as e:
+            print(f"Chyba: {e}")
+
+
 
 
 def spust_menu(helpdesk):
+    
     while True:
         print("\n--- HELP DESK ---")
         print("1. Nový úkol")
@@ -49,3 +89,4 @@ def spust_menu(helpdesk):
 
         else:
             print("Neplatná volba.")
+
