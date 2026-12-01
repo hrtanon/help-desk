@@ -111,6 +111,6 @@ class Sprava_uzivatelu():
                         uzivatel.heslo=heslo_nove
                         return True
                         
-                    else:
-                        raise ValueError("chyba zkuste to znovu")
+            
+            raise ValueError("chyba zkuste to znovu")
                     

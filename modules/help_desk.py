@@ -1,6 +1,6 @@
 
 from modules.task import Task
-import os
+
 
 
 class Help_desk():
@@ -8,11 +8,6 @@ class Help_desk():
         self.tasks=[]
         self.next_id=1
     
-    def aha(self):
-        task=self.najdi_dle_id(id)
-    
-    
-        
     
     def novy_task(self,title,popis,uzivatel,coment=None):
         """
@@ -60,35 +55,13 @@ class Help_desk():
         self.tasks.remove(task)
         print("Task byl odstraněn.")
         return True
-    
-
-
-
-
-
-
-    def zmena_status_dle_id(self,id):
-        """_summary_ porovna zda se id nachai v listu a kdyz ho najde tak tomnu tasku zmeni status
-        
-
-        Args:
-            id (_type_): _description_
-
-        Returns:
-            _type_: _description_
-        """        
-        for task in self.tasks:
-            if task.id ==id :
-                self.zmena_statusu()
-                return f"status zmenen"
-            continue
-
-        return f"id neni"
 
 
     def zmena_statusu(self,id,new_status):
         """Změní stav úkolu na jeden z povolených stavů."""
         task=self.najdi_dle_id(id)
+        if task is None:
+            raise ValueError("Úkol s tímto ID neexistuje.")
         if new_status not in Task.POVOLENE_STATUSY:
             print("Neplatný status.")
             return None
@@ -100,7 +73,7 @@ class Help_desk():
 
 
 
-def pridat_popis(self,id,new_popis):
+    def pridat_popis(self,id,new_popis):
         """Přidá nový text k dosavadnímu popisu."""
         task=self.najdi_dle_id(id)
         task.vypis_popis()
@@ -109,7 +82,7 @@ def pridat_popis(self,id,new_popis):
         return task.vypis_popis()
         
 
-def zmena_technika(self,id, new_technik1,new_technik2):
+    def zmena_technika(self,id, new_technik1,new_technik2):
         """Změní technika po dvojím zadání jeho jména."""
         task=self.najdi_dle_id(id)
         if new_technik1=="":

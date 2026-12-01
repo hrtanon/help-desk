@@ -5,7 +5,7 @@
 
 class Task:
     """Třída ukládá úkol a provádí operace, které se ho týkají."""
-    POVOLENE_STATUSY = ["hotovo", "probiha", "ceka", "opravuje se"]
+    POVOLENE_STATUSY = ["zalozen","hotovo", "probiha", "ceka", "opravuje se"]
         
     
     def __init__(self, id, title, popis, zadavatel, stav, technik=None, coment=None):
@@ -32,7 +32,8 @@ class Task:
 
     def zmena_statusu(self, new_status):
         """Změní stav úkolu na jeden z povolených stavů."""
-        
+        if new_status not in self.POVOLENE_STATUSY:
+            raise ValueError("Neplatný status.")
         self.stav = new_status
         
         
