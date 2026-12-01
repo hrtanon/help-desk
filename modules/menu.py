@@ -12,7 +12,12 @@ def spust_menu(helpdesk):
         volba = input("Vyber možnost: ")
 
         if volba == "1":
-            helpdesk.novy_task()
+            
+            title = input("Zadej název úkolu: ")
+            popis = input("Zadej popis: ")
+            coment = input("Zadej komentář (nepovinný): ")
+            uzivatel="x"
+            helpdesk.novy_task(title, popis,uzivatel,coment)
 
         elif volba == "2":
             helpdesk.seznam()

@@ -14,7 +14,7 @@ class Help_desk():
     
         
     
-    def novy_task(self,title,popis,coment=None):
+    def novy_task(self,title,popis,uzivatel,coment=None):
         """
         vytvori task s pouzitim funkce zisk hondot z tridy task
         
@@ -29,7 +29,7 @@ class Help_desk():
         id=self.next_id
         self.next_id+=1
         
-        ukol=Task(id,title,popis,"uzivatelů","zalozen","technik",coment)
+        ukol=Task(id,title,popis,uzivatel,"zalozen","technik",coment)
         self.tasks.append(ukol)
         print("task zalozen")
     
