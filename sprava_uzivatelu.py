@@ -17,45 +17,36 @@ class Sprava_uzivatelu():
 
 
 
-    def zalozeni_uzivatele(self):
+    def zalozeni_uzivatele(self,jmeno,prijmeni):
             """_summary_ zalozi uzivatele a prida ho do seznamu uzivatelu 
-                imput string jmeno primeni pluis pouziti fuknce vytvoreni hesla
+                pouziti fuknce vytvoreni hesla
             """  
-            jmeno=input("zadej jmeno")
-            prijmeni=input("zadej prijmeni")
+            
             heslo=self.vytvoreni_hesla()
             uzivatel=Uzivatel(jmeno,prijmeni,heslo,"zakaznik")
             self.uzivatele.append(uzivatel)
             print("uzivatel zaregistrovan")
     
     
-    def prihlaseni(self):
+    def prihlaseni(self,jmeno,prijmeni,heslo):
         """_summary_ overuje zda zadavane udaje se nachazi v listu uzivatele
         pokud ano vrati true jinak cykli
     
         Returns:
             _type_: _description_
             """        
-        while True:
-            jmeno=input("zadej jmeno")
-            
-            for uzivatel in self.uzivatele:
-                if uzivatel.jmeno==jmeno:
-                    prijmeni=input("zadej prijmeni")
-                    if uzivatel.prijmeni==prijmeni:
-                        heslo=input("zadej heslo")
-                        if uzivatel.heslo==heslo:
-                            print("jste prihlaseni")
-                            return True
-                        else:
-                            print("spatne heslo")
-                            continue
-                    else:
-                        print("spatne prijmeni")
-                        continue
+        
+        for uzivatel in self.uzivatele:
+            if uzivatel.jmeno==jmeno and uzivatel.prijmeni==prijmeni:
+                
+                if uzivatel.heslo==heslo:
+                        print("jste prihlaseni")
+                        return True
+                else:
+                    print("spatne heslo")
             else:
-                print("spatne jmeno")
-                continue
+                print("spatne jmeno nebo prijmeni")
+                
 
 
 
@@ -80,32 +71,25 @@ class Sprava_uzivatelu():
 
 
 
-    def prihlaseni_technika(self):
+    def prihlaseni_technika(self,jmeno,prijmeni,heslo):
             """_summary_ overuje zda zadavane udaje se nachazi v listu technika
             pokud ano vrati true jinak cykli
         
             Returns:
                 _type_: _description_
                 """ 
-            while True:
-                jmeno=input("zadej jmeno")
+            
                 
-                for uzivatel in self.uzivatele:
-                    if uzivatel.jmeno==jmeno:
-                        prijmeni=input("zadej prijmeni")
-                        if uzivatel.prijmeni==prijmeni:
-                            heslo=input("zadej heslo")
-                            if uzivatel.heslo==heslo:
-                                print("jste prihlaseni")
-                                self.role="technik"
-                                return True
-                            else:
-                                print("spatne heslo")
-                                continue
-                        else:
-                            print("spatne prijmeni")
-                            continue
+                
+            for uzivatel in self.uzivatele:
+                if uzivatel.jmeno==jmeno and uzivatel.prijmeni==prijmeni:
+                    
+                    if uzivatel.heslo==heslo:
+                            print("jste prihlaseni")
+                            self.role="technik"
+                            return True
                     else:
-                        print("spatne jmeno")
-                        continue
-    
+                                print("spatne heslo")
+
+                else:
+                    print("spatne jmeno nebo spatne prijmeni")
