@@ -10,8 +10,8 @@ class Uzivatel():
         self.role=role
         
 
-
-    def vytvoreni_hesla(self,heslo,heslo2):
+    @staticmethod
+    def vytvoreni_hesla(heslo,heslo2):
         """_summary_ vytvori heslo overi ze neni prazne pole a overi ze bylo zadano dvakrat
 
         Returns:
@@ -24,7 +24,7 @@ class Uzivatel():
         
         
         if heslo==heslo2:
-            self.heslo=heslo
+            
             return heslo
             
         else:
