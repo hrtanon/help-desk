@@ -1,4 +1,4 @@
-from sprava_uzivatelu import Sprava_uzivatelu
+
 
 
 

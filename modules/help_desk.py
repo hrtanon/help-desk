@@ -1,5 +1,5 @@
 
-from task import Task
+from modules.task import Task
 import os
 
 
