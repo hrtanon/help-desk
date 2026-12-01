@@ -17,12 +17,12 @@ class Sprava_uzivatelu():
 
 
 
-    def zalozeni_uzivatele(self,jmeno,prijmeni):
+    def zalozeni_uzivatele(self,jmeno,prijmeni,heslo,heslo2):
             """_summary_ zalozi uzivatele a prida ho do seznamu uzivatelu 
                 pouziti fuknce vytvoreni hesla
             """  
             
-            heslo=self.vytvoreni_hesla()
+            heslo=Uzivatel.vytvoreni_hesla(heslo,heslo2)
             uzivatel=Uzivatel(jmeno,prijmeni,heslo,"zakaznik")
             self.uzivatele.append(uzivatel)
             print("uzivatel zaregistrovan")
@@ -44,8 +44,10 @@ class Sprava_uzivatelu():
                         return uzivatel
                 else:
                     raise ValueError("spatne heslo")
-            else:
-                raise ValueError("spatne jmeno nebo prijmeni")
+                
+        raise ValueError("spatne jmeno nebo prijmeni")
+        
+            
                 
 
 
@@ -90,9 +92,8 @@ class Sprava_uzivatelu():
                             return uzivatel
                     else:
                         raise ValueError("spatne heslo")
-
-                else:
-                    raise ValueError("spatne jmeno nebo spatne prijmeni")
+                    
+            raise ValueError("spatne jmeno nebo spatne prijmeni")
 
 
 

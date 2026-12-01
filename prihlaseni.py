@@ -19,14 +19,14 @@ class Uzivatel():
         """        
         
         if heslo=="":
-            print(f"heslo nemuze byt prazdne")
+            raise ValueError("prazne heslo")
         
         
-        heslo2=input("zadej heslo znovu")
+        
         if heslo==heslo2:
-            print("heslo bylo ulozeno")
             self.heslo=heslo
+            return heslo
             
         else:
-            return f"chyba zkuste to znovu"
+            raise ValueError("chyba zkuste to znovu")
             
