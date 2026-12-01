@@ -30,7 +30,7 @@ class Sprava_uzivatelu():
     
     def prihlaseni(self,jmeno,prijmeni,heslo):
         """_summary_ overuje zda zadavane udaje se nachazi v listu uzivatele
-        pokud ano vrati true jinak cykli
+        pokud ano vrati true 
     
         Returns:
             _type_: _description_
@@ -41,11 +41,11 @@ class Sprava_uzivatelu():
                 
                 if uzivatel.heslo==heslo:
                         print("jste prihlaseni")
-                        return True
+                        return uzivatel
                 else:
-                    print("spatne heslo")
+                    raise ValueError("spatne heslo")
             else:
-                print("spatne jmeno nebo prijmeni")
+                raise ValueError("spatne jmeno nebo prijmeni")
                 
 
 
@@ -73,7 +73,7 @@ class Sprava_uzivatelu():
 
     def prihlaseni_technika(self,jmeno,prijmeni,heslo):
             """_summary_ overuje zda zadavane udaje se nachazi v listu technika
-            pokud ano vrati true jinak cykli
+            pokud ano vrati true 
         
             Returns:
                 _type_: _description_
@@ -87,9 +87,30 @@ class Sprava_uzivatelu():
                     if uzivatel.heslo==heslo:
                             print("jste prihlaseni")
                             self.role="technik"
-                            return True
+                            return uzivatel
                     else:
-                                print("spatne heslo")
+                        raise ValueError("spatne heslo")
 
                 else:
-                    print("spatne jmeno nebo spatne prijmeni")
+                    raise ValueError("spatne jmeno nebo spatne prijmeni")
+
+
+
+    def zmena_hesla(self,jmeno,heslo,heslo_nove,heslo_nove1):
+            """_summary_ overi zda heslo ktere zada zadatel tady v tehlke funkci se shoduji s ulozenym v listu
+            pak vola vytvoreni hesla 
+    
+            Returns:
+                _type_: _description_
+            """        
+            
+            for uzivatel in self.uzivatele:
+                
+                    if uzivatel.jmeno==jmeno and  heslo==uzivatel.heslo:
+                        heslo_nove=uzivatel.vytvoreni_hesla(heslo_nove,heslo_nove1)
+                        uzivatel.heslo=heslo_nove
+                        return True
+                        
+                    else:
+                        raise ValueError("chyba zkuste to znovu")
+                    

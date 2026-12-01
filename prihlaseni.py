@@ -28,27 +28,5 @@ class Uzivatel():
             self.heslo=heslo
             
         else:
-            print("chyba zkuste to znovu")
+            return f"chyba zkuste to znovu"
             
-
-
-    def zmena_hesla(self,jmeno,heslo):
-        """_summary_ overi zda heslo ktere zada zadatel tady v tehlke funkci se shoduji s ulozenym v listu
-        pak vola vytvoreni hesla 
-
-        Returns:
-            _type_: _description_
-        """        
-        
-        for uzivatel in self.uzivatele:
-            if uzivatel.jmeno==jmeno:
-                if heslo==uzivatel.heslo:
-                        heslo==self.vytvoreni_hesla()
-                        uzivatel.heslo=heslo
-                        return "heslo bylo ulozeno"
-                    
-            else:
-                print("chyba zkuste to znovu")
-                
-
-
