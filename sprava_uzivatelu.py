@@ -1,5 +1,5 @@
 import random
-from prihlaseni import Uzivatel
+from uzivatel import Uzivatel
 
 
 
@@ -22,10 +22,11 @@ class Sprava_uzivatelu():
                 pouziti fuknce vytvoreni hesla
             """  
             
-            heslo=Uzivatel.vytvoreni_hesla(heslo,heslo2)
-            uzivatel=Uzivatel(jmeno,prijmeni,heslo,"zakaznik")
+            heslo_potvzene=Uzivatel.vytvoreni_hesla(heslo,heslo2)
+            
+            uzivatel=Uzivatel(jmeno,prijmeni,heslo_potvzene,"zakaznik")
             self.uzivatele.append(uzivatel)
-            print("uzivatel zaregistrovan")
+            return uzivatel
     
     
     def prihlaseni(self,jmeno,prijmeni,heslo):
@@ -38,14 +39,12 @@ class Sprava_uzivatelu():
         
         for uzivatel in self.uzivatele:
             if uzivatel.jmeno==jmeno and uzivatel.prijmeni==prijmeni:
-                
-                if uzivatel.heslo==heslo:
-                        print("jste prihlaseni")
+                if uzivatel.overeni_hesla(heslo)==True:
+                    
                         return uzivatel
-                else:
-                    raise ValueError("spatne heslo")
                 
-        raise ValueError("spatne jmeno nebo prijmeni")
+                
+        raise ValueError("neplatne prihlasovaci udaje")
         
             
                 
@@ -98,7 +97,7 @@ class Sprava_uzivatelu():
 
 
     def zmena_hesla(self,jmeno,heslo,heslo_nove,heslo_nove1):
-            """_summary_ overi zda heslo ktere zada zadatel tady v tehlke funkci se shoduji s ulozenym v listu
+            """_summary_ overi zda heslo ktere zada zadatel tady v tehlke funkci se shoduji s ulozenym v uzivateli
             pak vola vytvoreni hesla 
     
             Returns:
@@ -107,7 +106,7 @@ class Sprava_uzivatelu():
             
             for uzivatel in self.uzivatele:
                 
-                    if uzivatel.jmeno==jmeno and  heslo==uzivatel.heslo:
+                    if uzivatel.jmeno==jmeno and  uzivatel.overeni_hesla(heslo):
                         heslo_nove=uzivatel.vytvoreni_hesla(heslo_nove,heslo_nove1)
                         uzivatel.heslo=heslo_nove
                         return True

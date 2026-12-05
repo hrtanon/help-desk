@@ -18,9 +18,8 @@ class Help_desk():
             uzivatel zada udaje do funkce zisk hodnot
         result: vytvoreny novy task a pridan na seltnam tasku a zvetso se next id o 1
         """       
-        if title=="":
-            print("zadejte nazev")
-            return None 
+        if title.strip()=="":
+            raise ValueError("zadejte nazev")
         id=self.next_id
         self.next_id+=1
         #technik a stav tu jeste nejsou zakomponovany    safasfafafafa a
@@ -83,16 +82,18 @@ class Help_desk():
         return task.vypis_popis()
         
 
-    def zmena_technika(self,id, new_technik1,new_technik2):
+    def zmena_technika(self,id, new_technik1):
         """Změní technika po dvojím zadání jeho jména."""
+        if new_technik1.strip()=="":
+            raise ValueError("neplatne jmeno technika")
+        
         task=self.najdi_dle_id(id)
+        
         if task is None:
-                    raise ValueError("Úkol s tímto ID neexistuje.")
-        if new_technik1=="":
-            print("neplatne jmeno technika")
-            return False
-        if new_technik1 == new_technik2:
-            task.ulozeni_technika(new_technik1)
-            return f"technik zmenen na {new_technik1}"
+            raise ValueError("Úkol s tímto ID neexistuje.")
+        
+        
+        task.ulozeni_technika(new_technik1.strip())
+        return f"technik zmenen na {new_technik1}"
 
-        print("Jména se neshodují.")
+        
