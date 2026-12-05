@@ -3,10 +3,13 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 class Uzivatel():
     def __init__(self,jmeno,prijmeni,heslo,role=None):
-        self.jmeno=jmeno
-        self.prijmeni=prijmeni
-        self.heslo=self.nastav_heslo(heslo)
+        if not jmeno or not prijmeni or jmeno.strip() == "" or prijmeni.strip() == "":
+            raise ValueError("Jméno a příjmení nesmí být prázdné.")
+        self.jmeno=jmeno.strip()
+        self.prijmeni=prijmeni.strip()
+        self.heslo=None
         self.role=role
+        self.nastav_heslo(heslo)
         
     
     
@@ -70,8 +73,8 @@ class Uzivatel():
         Returns:
             _type_: _description_
         """        
-        hash_heslo=self.hashovani_hesla(heslo)
-        return hash_heslo
+        self.heslo=self.hashovani_hesla(heslo)
+        return self.heslo
         
         
     
