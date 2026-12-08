@@ -1,2 +1,4 @@
 pip freeeeeze
 its cold in here
+úprvni spusteni a instaler a nastaveni pri poprve a prvni pouziti a spousteni aplikace
+local host

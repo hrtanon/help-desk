@@ -13,10 +13,6 @@ class Sprava_uzivatelu():
 
 
 
-
-
-
-
     def zalozeni_uzivatele(self,jmeno,prijmeni,heslo,heslo2):
             """_summary_ zalozi uzivatele a prida ho do seznamu uzivatelu 
                 pouziti fuknce vytvoreni hesla
@@ -108,7 +104,7 @@ class Sprava_uzivatelu():
                 
                     if uzivatel.jmeno==jmeno and  uzivatel.overeni_hesla(heslo):
                         heslo_nove=uzivatel.vytvoreni_hesla(heslo_nove,heslo_nove1)
-                        uzivatel.heslo=heslo_nove
+                        uzivatel.heslo=uzivatel.nastav_heslo(heslo_nove)
                         return True
                         
             
