@@ -148,8 +148,38 @@ class Databaze():
                         radek["technik_id"]
                         )
             
-            
-
+    
+    
+    def uptade_task(self,task):
+        with self._pripoj() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                UPDATE tickety SET title = ?, popis = ?, stav = ?, technik_id = ? WHERE id = ?,
+                """,
+                (task.title, task.popis, task.stav, task.technik, task.id)
+            )
+    
+    
+    def smaz_task(self, task_id):
+        with self._pripoj() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                DELETE FROM tickety WHERE id = ?
+                """,
+                (task_id,)
+            )
+            return cursor.rowcount > 0
+    
+    
+    def pridej_komentar(self, task_id, autor_id, komentar):
+        with self._pripoj() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO komentare (task_id, autor_id, komentar)
+                VALUES (?, ?, ?)
+                """,
+                (task_id, autor_id, komentar)
+            )
 
 
 
