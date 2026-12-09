@@ -1,6 +1,7 @@
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
+
 class Uzivatel():
     """Reprezentuje jednoho uživatele systému Help Desk (zákazníka, technika nebo admina).
 
@@ -8,7 +9,7 @@ class Uzivatel():
     v ostatních částech aplikace nepracovalo s hesly v čitelné podobě.
     """
 
-    def __init__(self, jmeno, prijmeni, heslo, role=None):
+    def __init__(self, jmeno, prijmeni, heslo, role="zakaznik",id=None,zaheshovane=False):
         """Vytvoří instanci uživatele, očistí vstupní texty a bezpečně uloží heslo.
 
         Proč to tak funguje:
@@ -30,9 +31,14 @@ class Uzivatel():
             raise ValueError("Jméno a příjmení nesmí být prázdné.")
         self.jmeno = jmeno.strip()
         self.prijmeni = prijmeni.strip()
-        self.heslo = None
+        
         self.role = role
-        self.nastav_heslo(heslo)
+        self.id=id
+        if zaheshovane==False:
+                    self.nastav_heslo(heslo)
+                    
+        else:
+            self.heslo=heslo
 
     @staticmethod
     def vytvoreni_hesla(heslo, heslo2):
